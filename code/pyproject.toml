@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plume_coverage"
+version = "0.1.0"
+description = "Decentralized multi-robot Lloyd coverage of Gaussian gas-plume importance fields (MAE 6870 final project)"
+authors = [{ name = "Arunkumar V" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "plotly>=5.15", "matplotlib>=3.6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["plume_coverage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,143 @@
+{
+  "arena": {
+    "x_min": -1.6,
+    "x_max": 1.6,
+    "y_min": -1.0,
+    "y_max": 1.0,
+    "grid_resolution": 0.02
+  },
+  "robots": {
+    "n_robots": 8,
+    "max_speed": 0.2,
+    "robot_radius": 0.055,
+    "init_mode": "random",
+    "init_margin": 0.15,
+    "seed": 7
+  },
+  "controller": {
+    "gain": 1.0,
+    "comm_radius": 0.4
+  },
+  "truth": {
+    "n_plumes": 2,
+    "variance_range": [
+      0.04,
+      0.09
+    ],
+    "weight": 1.0,
+    "floor": 0.02,
+    "wall_margin": 0.35,
+    "min_plume_separation": 1.0,
+    "seed": 3,
+    "plumes": null,
+    "n_events": 3,
+    "period": 60.0,
+    "min_shift_from_previous": 0.7
+  },
+  "sensor": {
+    "noise_std": 0.05,
+    "seed": 21
+  },
+  "estimator": {
+    "prior_variance": 0.06,
+    "init_pos_std": 0.15,
+    "unconfirmed_pos_std": 1.0,
+    "init_logvar_std": 0.5,
+    "q_pos": 1e-06,
+    "q_logvar": 1e-05,
+    "consensus_iterations": 0,
+    "buffer_size": 400,
+    "buffer_every": 3,
+    "share_measurements": true,
+    "detect_threshold": 0.15,
+    "detect_grid": 0.05,
+    "detect_variances": [
+      0.03,
+      0.05,
+      0.07,
+      0.1
+    ],
+    "redetect_period": 1.0,
+    "min_samples": 30,
+    "merge_distance": 0.4,
+    "falsify_predicted": 0.5,
+    "falsify_measured": 0.15,
+    "falsify_steps": 10,
+    "veto_radius": 0.35,
+    "veto_time": 20.0,
+    "forget_after": 1000000000.0,
+    "forget_q_pos": 0.0002,
+    "relax_gate_std": 0.2,
+    "drop_after": 1000000000.0,
+    "wall_drop_steps": 30,
+    "use_data_map": true,
+    "data_cell": 0.05,
+    "validate_period": 1.0,
+    "validate_radius_sigmas": 1.0,
+    "validate_min_cells": 3,
+    "validate_max_mean": 0.3,
+    "min_support": 10,
+    "variance_bounds": [
+      0.02,
+      0.15
+    ],
+    "stale_time": 6.0,
+    "min_sse_gain": 0.5,
+    "localized_std": 0.1,
+    "density_update_every": 3,
+    "explore": true,
+    "visit_cell": 0.05,
+    "visit_radius": 0.2,
+    "stale_horizon": 15.0,
+    "explore_mode": "lloyd",
+    "frontier_replan": 4.0,
+    "frontier_reached": 0.15,
+    "frontier_distance_weight": 0.25,
+    "frontier_crowd_radius": 0.6,
+    "messenger_bonus": 0.0,
+    "messenger_period": 15.0,
+    "surveyor_density": "gmm_stale",
+    "stale_weight": 1.0,
+    "explore_eps": 0.05,
+    "refit": true,
+    "refit_period": 1.0,
+    "refit_var_bounds": [
+      0.01,
+      0.3
+    ],
+    "refit_cov_floor": 1e-05,
+    "refit_max_nfev": 50,
+    "motion": "lloyd_frontier",
+    "frontier_gain": 0.15,
+    "frontier_avoid_fumes": false
+  },
+  "tasks": {
+    "robots_per_plume": 3,
+    "tracker_floor": 0.0,
+    "survey_floor": 0.02,
+    "survey_exclusion_scale": 1.5,
+    "near_plume_sigmas": 2.0,
+    "enforce_cap": false,
+    "no_entry_margin": 0.05
+  },
+  "safety": {
+    "enabled": true,
+    "safety_distance": 0.17,
+    "sensing_radius": 0.4,
+    "barrier_gain": 10.0
+  },
+  "duration": null,
+  "dt": 0.033,
+  "auction_period": 1.0,
+  "auction_hysteresis": 1.3,
+  "bid_std": 0.3,
+  "allocation_mode": "none",
+  "status_expiry": 30.0,
+  "claim_expiry": 120.0,
+  "tracker_goto_gain": 1.0,
+  "name": "easy_lf_sense02_n8",
+  "gmm_error_threshold": 0.01,
+  "gmm_estimate_source": "all",
+  "coverage_cell": 0.05,
+  "coverage_radius": 0.2
+}

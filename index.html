@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decentralized Coverage and Estimation of Switching Gas Plumes</title>
+<meta name="description" content="MAE 6870 project: ten robots find, estimate and cover gas fumes that switch location every 60 s.">
+<style>
+  :root { --red:#B31B1B; --ink:#2b211d; --muted:#6b6b6b; --line:#e6e1de; --bg:#fbfaf9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Calibri,Roboto,Arial,sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--red); color:#fff; padding:28px 18px 24px; }
+  header h1 { margin:0 0 6px; font-size:clamp(1.45rem,4.6vw,2.3rem); line-height:1.15; }
+  header p { margin:2px 0; opacity:.95; }
+  .tag { font-style:italic; font-weight:600; }
+  main { max-width:880px; margin:0 auto; padding:8px 16px 40px; }
+  h2 { color:var(--red); font-size:1.3rem; margin:30px 0 8px; }
+  h3 { font-size:1.05rem; margin:20px 0 8px; }
+  figure { margin:14px 0; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  figcaption { color:var(--muted); font-size:.9rem; margin-top:4px; }
+  ol.loop { padding-left:22px; margin:6px 0; } ol.loop li { margin:3px 0; }
+  ul.res li { margin:6px 0; }
+  .note { background:#fff; border:1px solid var(--line); border-left:0; border-radius:8px; padding:10px 14px;
+          font-size:.93rem; color:var(--muted); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .card { display:flex; flex-direction:column; gap:3px; text-decoration:none; color:var(--ink); background:#fff;
+          border:1px solid var(--line); border-radius:10px; padding:14px 14px 12px; position:relative; }
+  .card:hover, .card:focus { border-color:var(--red); }
+  .card .play { position:absolute; right:12px; top:10px; color:var(--red); font-size:1.2rem; }
+  .card .ct { font-weight:700; padding-right:24px; }
+  .card .cs { font-size:.88rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); border-radius:10px;
+          overflow:hidden; font-size:.95rem; }
+  th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:center; }
+  thead th { background:var(--red); color:#fff; font-weight:600; }
+  tbody th { text-align:left; font-weight:600; white-space:nowrap; }
+  td a { color:var(--red); font-weight:700; text-decoration:none; display:block; white-space:nowrap; }
+  td small { color:var(--muted); display:block; white-space:nowrap; }
+  td, thead th { padding:9px 4px; }
+  .links a { color:var(--red); font-weight:600; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; padding:20px 16px 36px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Decentralized Coverage and Estimation of Switching Gas Plumes</h1>
+  <p class="tag">Find, Estimate, Cover: Short-Range Robot Teams Track Switching Gas Leaks</p>
+  <p>Arunkumar V · Sibley School of Mechanical and Aerospace Engineering, Cornell University · MAE 6870, Fall 2026</p>
+</header>
+<main>
+
+<h2>In one minute</h2>
+<p>Ten robots must <b>find</b> two hidden gas fumes, <b>estimate</b> each fume's centre and spread, and keep the
+whole 3.2 m × 2.0 m arena <b>sensed</b>. Every 60 s the old fumes vanish and two new ones appear somewhere else
+(3 releases, 180 s). Each robot carries one noisy point gas sensor and talks only to teammates within its
+communication radius (0.4 m or 0.2 m). There is no leader and no global map.</p>
+
+<figure>
+  <img src="assets/snapshots.jpg" alt="Four snapshots of the simulation: start, fumes detected, error below 0.01, new release re-estimated">
+  <figcaption>Communication 0.4 m, random start, 10 robots. Grey = not yet sensed since the last release; blue rings =
+  the team's estimate, dashed rings = the hidden truth.</figcaption>
+</figure>
+
+<h2>How each robot works</h2>
+<ol class="loop">
+  <li><b>Sense</b> the gas concentration at its own position.</li>
+  <li><b>Share</b> its readings and visited-area map with neighbours in range.</li>
+  <li><b>Detect</b> new fumes with a grid fit; checks reject false ones.</li>
+  <li><b>Estimate</b> with an EKF plus a least-squares fit on all shared readings (once per second).</li>
+  <li><b>Move</b> with Lloyd coverage plus a pull towards unexplored areas (frontier).</li>
+  <li><b>Stay safe</b> with a barrier filter (0.17 m safety distance).</li>
+</ol>
+<p>At each new release the robots forget the old fumes and start a new search.</p>
+
+<h2>Key results</h2>
+<ul class="res">
+  <li><b>Local rules are enough.</b> With 10 robots and 0.4 m links, both fumes are estimated to error &lt; 0.01
+      within 27 s of every release, with no leader.</li>
+  <li><b>The frontier pull is essential.</b> Lloyd coverage alone senses only about 35–54 % of the arena and misses
+      fumes; with the pull, 90 % is sensed in 13–25 s.</li>
+  <li><b>More robots help, but short links limit the gain.</b> With 0.4 m links the median time to error &lt; 0.01
+      falls from 39 s (4 robots) to 11 s (10 robots). With 0.2 m links extra robots hold rough copies of the
+      estimate, so 6 robots (21 s) beat 8 (37 s) and 10 (27 s).</li>
+</ul>
+
+<h2>Watch the simulations</h2>
+<div class="note">Each animation opens in your browser (about 20 MB, best on Wi-Fi; turn your phone sideways).
+Press <b>▶ Play</b> or drag the time slider. The view shows the robots, the hidden fumes, the team's estimate,
+the area sensed so far and a live table of the error for each release.</div>
+
+<h3>Main results · 10 robots</h3>
+<div class="cards">
+<a class="card" href="simulations/comm04_random_10robots.html"><span class="play">▶</span><span class="ct">Comm. 0.4 m · random start</span><span class="cs">Error &lt; 0.01: R1 7.5 s · R2 8.0 s · R3 26.7 s</span><span class="cs">3 of 3 releases converged</span></a>
+<a class="card" href="simulations/comm04_corner_10robots.html"><span class="play">▶</span><span class="ct">Comm. 0.4 m · corner start</span><span class="cs">Error &lt; 0.01: R1 13.3 s · R2 9.1 s · R3 16.6 s</span><span class="cs">3 of 3 releases converged</span></a>
+<a class="card" href="simulations/comm02_random_10robots.html"><span class="play">▶</span><span class="ct">Comm. 0.2 m · random start</span><span class="cs">Error &lt; 0.01: R1 19.0 s · R2 14.5 s · R3 29.8 s</span><span class="cs">3 of 3 releases converged</span></a>
+<a class="card" href="simulations/comm02_corner_10robots.html"><span class="play">▶</span><span class="ct">Comm. 0.2 m · corner start</span><span class="cs">Error &lt; 0.01: R1 24.0 s · R2 — · R3 58.0 s</span><span class="cs">2 of 3 releases converged</span></a>
+</div>
+
+<h3>Team size · same fumes and start positions</h3>
+<table>
+  <thead><tr><th>Scenario</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead>
+  <tbody>
+<tr><th>0.4 m · random start</th><td><a href="simulations/comm04_random_4robots.html">▶ 4</a><small>2/3 ✓</small></td><td><a href="simulations/comm04_random_6robots.html">▶ 6</a><small>3/3 ✓</small></td><td><a href="simulations/comm04_random_8robots.html">▶ 8</a><small>3/3 ✓</small></td><td><a href="simulations/comm04_random_10robots.html">▶ 10</a><small>3/3 ✓</small></td></tr>
+<tr><th>0.4 m · corner start</th><td><a href="simulations/comm04_corner_4robots.html">▶ 4</a><small>2/3 ✓</small></td><td><a href="simulations/comm04_corner_6robots.html">▶ 6</a><small>3/3 ✓</small></td><td><a href="simulations/comm04_corner_8robots.html">▶ 8</a><small>3/3 ✓</small></td><td><a href="simulations/comm04_corner_10robots.html">▶ 10</a><small>3/3 ✓</small></td></tr>
+<tr><th>0.2 m · random start</th><td><a href="simulations/comm02_random_4robots.html">▶ 4</a><small>2/3 ✓</small></td><td><a href="simulations/comm02_random_6robots.html">▶ 6</a><small>3/3 ✓</small></td><td><a href="simulations/comm02_random_8robots.html">▶ 8</a><small>2/3 ✓</small></td><td><a href="simulations/comm02_random_10robots.html">▶ 10</a><small>3/3 ✓</small></td></tr>
+<tr><th>0.2 m · corner start</th><td><a href="simulations/comm02_corner_4robots.html">▶ 4</a><small>0/3 ✓</small></td><td><a href="simulations/comm02_corner_6robots.html">▶ 6</a><small>3/3 ✓</small></td><td><a href="simulations/comm02_corner_8robots.html">▶ 8</a><small>3/3 ✓</small></td><td><a href="simulations/comm02_corner_10robots.html">▶ 10</a><small>2/3 ✓</small></td></tr>
+  </tbody>
+</table>
+<p class="note">Tap a robot count to open that run. ✓ = releases (of 3) whose error ended below 0.01.</p>
+<figure>
+  <img src="assets/team_size.png" alt="Median time per release versus team size, and why short links slow larger teams">
+  <figcaption>Why larger teams are not always faster with 0.2 m links: more robots hold more rough copies of the estimate.</figcaption>
+</figure>
+
+<h3>Ablation · Lloyd only, no frontier pull</h3>
+<div class="cards">
+  <a class="card" href="simulations/ablation_lloyd_only_comm04_random_10robots.html"><span class="play">▶</span>
+    <span class="ct">Lloyd coverage only · Comm. 0.4 m · random start</span>
+    <span class="cs">Arena sensed at the end of each release: 54 % / 43 % / 35 %</span></a>
+</div>
+
+<h2>Poster and code</h2>
+<p class="links"><a href="poster/MAE6870_poster.pdf">Poster (PDF)</a> ·
+  <a id="repo" href="https://github.com/">Code on GitHub</a></p>
+
+</main>
+<footer>MAE 6870 Engineering Collective Intelligence, Cornell University, Fall 2026.
+Thanks to Prof. Anastasia Bizyaeva for guidance.</footer>
+<script>
+  // link to the repository that hosts this page (https://USER.github.io/REPO/ -> https://github.com/USER/REPO)
+  (function () {
+    var h = location.hostname, p = location.pathname.split('/').filter(Boolean);
+    var m = h.match(/^([^.]+)\.github\.io$/);
+    if (m) { document.getElementById('repo').href = 'https://github.com/' + m[1] + '/' + (p[0] || (m[1] + '.github.io')); }
+  })();
+</script>
+</body>
+</html>

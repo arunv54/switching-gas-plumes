@@ -1,0 +1,50 @@
+{
+  "arena": {
+    "x_min": -1.6,
+    "x_max": 1.6,
+    "y_min": -1.0,
+    "y_max": 1.0,
+    "grid_resolution": 0.02
+  },
+  "density": {
+    "plumes": [
+      {
+        "mean": [
+          -0.8,
+          0.45
+        ],
+        "variance": 0.06,
+        "weight": 1.0
+      },
+      {
+        "mean": [
+          0.85,
+          -0.4
+        ],
+        "variance": 0.06,
+        "weight": 1.0
+      }
+    ],
+    "floor": 0.02
+  },
+  "robots": {
+    "n_robots": 10,
+    "max_speed": 0.2,
+    "robot_radius": 0.055,
+    "init_mode": "random",
+    "init_margin": 0.15,
+    "seed": 7
+  },
+  "controller": {
+    "gain": 1.0,
+    "comm_radius": 0.8
+  },
+  "sim": {
+    "dt": 0.033,
+    "max_time": 60.0,
+    "convergence_tol": 0.01,
+    "stop_on_convergence": true,
+    "log_every": 1
+  },
+  "name": "step1_limited_comm"
+}

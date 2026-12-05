@@ -1,0 +1,410 @@
+{
+ "comm04_random_4robots": {
+  "title": "Comm. 0.4 m \u00b7 random start \u00b7 4 robots",
+  "releases": [
+   {
+    "detected": 22.374000000000002,
+    "t": 25.443,
+    "final": 0.00207,
+    "sensed": 0.8574
+   },
+   {
+    "detected": null,
+    "t": null,
+    "final": null,
+    "sensed": 0.7922
+   },
+   {
+    "detected": 3.26700000000001,
+    "t": 31.35,
+    "final": 0.00633,
+    "sensed": 0.7598
+   }
+  ],
+  "min_distance": 0.1702
+ },
+ "comm04_random_6robots": {
+  "title": "Comm. 0.4 m \u00b7 random start \u00b7 6 robots",
+  "releases": [
+   {
+    "detected": 25.443,
+    "t": 28.512,
+    "final": 0.00595,
+    "sensed": 0.9566
+   },
+   {
+    "detected": 20.328000000000003,
+    "t": 24.453,
+    "final": 0.00375,
+    "sensed": 0.9473
+   },
+   {
+    "detected": 8.480999999999995,
+    "t": 23.166,
+    "final": 0.00255,
+    "sensed": 0.9547
+   }
+  ],
+  "min_distance": 0.2469
+ },
+ "comm04_random_8robots": {
+  "title": "Comm. 0.4 m \u00b7 random start \u00b7 8 robots",
+  "releases": [
+   {
+    "detected": 2.343,
+    "t": 18.942,
+    "final": 0.00328,
+    "sensed": 0.9969
+   },
+   {
+    "detected": 2.9370000000000047,
+    "t": 16.335,
+    "final": 0.00736,
+    "sensed": 0.9797
+   },
+   {
+    "detected": 2.937000000000012,
+    "t": 17.82,
+    "final": 0.00314,
+    "sensed": 0.9945
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm04_random_10robots": {
+  "title": "Comm. 0.4 m \u00b7 random start \u00b7 10 robots",
+  "releases": [
+   {
+    "detected": 2.343,
+    "t": 7.524,
+    "final": 0.0007,
+    "sensed": 1.0
+   },
+   {
+    "detected": 6.3359999999999985,
+    "t": 7.986,
+    "final": 0.00262,
+    "sensed": 1.0
+   },
+   {
+    "detected": 3.0690000000000026,
+    "t": 26.697,
+    "final": 0.00227,
+    "sensed": 1.0
+   }
+  ],
+  "min_distance": 0.1636
+ },
+ "comm04_corner_4robots": {
+  "title": "Comm. 0.4 m \u00b7 corner start \u00b7 4 robots",
+  "releases": [
+   {
+    "detected": 17.028000000000002,
+    "t": 46.794,
+    "final": 0.00597,
+    "sensed": 0.6617
+   },
+   {
+    "detected": 38.742000000000004,
+    "t": null,
+    "final": 0.02006,
+    "sensed": 0.898
+   },
+   {
+    "detected": 4.884,
+    "t": 23.76,
+    "final": 0.00658,
+    "sensed": 0.8859
+   }
+  ],
+  "min_distance": 0.2387
+ },
+ "comm04_corner_6robots": {
+  "title": "Comm. 0.4 m \u00b7 corner start \u00b7 6 robots",
+  "releases": [
+   {
+    "detected": 11.286000000000001,
+    "t": 21.846,
+    "final": 0.00572,
+    "sensed": 0.8918
+   },
+   {
+    "detected": 7.028999999999996,
+    "t": 12.54,
+    "final": 0.00466,
+    "sensed": 0.9418
+   },
+   {
+    "detected": 10.098000000000013,
+    "t": 27.786,
+    "final": 0.00627,
+    "sensed": 0.9695
+   }
+  ],
+  "min_distance": 0.1708
+ },
+ "comm04_corner_8robots": {
+  "title": "Comm. 0.4 m \u00b7 corner start \u00b7 8 robots",
+  "releases": [
+   {
+    "detected": 17.523,
+    "t": 20.031,
+    "final": 0.00607,
+    "sensed": 0.9996
+   },
+   {
+    "detected": 2.9370000000000047,
+    "t": 45.936,
+    "final": 0.00857,
+    "sensed": 0.9766
+   },
+   {
+    "detected": 2.5740000000000123,
+    "t": 30.36,
+    "final": 0.00414,
+    "sensed": 0.9961
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm04_corner_10robots": {
+  "title": "Comm. 0.4 m \u00b7 corner start \u00b7 10 robots",
+  "releases": [
+   {
+    "detected": 12.771,
+    "t": 13.266,
+    "final": 0.00281,
+    "sensed": 1.0
+   },
+   {
+    "detected": 7.986000000000004,
+    "t": 9.075,
+    "final": 0.00144,
+    "sensed": 0.9977
+   },
+   {
+    "detected": 5.412000000000006,
+    "t": 16.632,
+    "final": 0.00302,
+    "sensed": 0.9945
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm02_random_4robots": {
+  "title": "Comm. 0.2 m \u00b7 random start \u00b7 4 robots",
+  "releases": [
+   {
+    "detected": 13.167,
+    "t": 34.716,
+    "final": 0.00625,
+    "sensed": 0.7207
+   },
+   {
+    "detected": 58.179,
+    "t": null,
+    "final": 0.02254,
+    "sensed": 0.8586
+   },
+   {
+    "detected": 10.857,
+    "t": 26.433,
+    "final": 0.00654,
+    "sensed": 0.8172
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm02_random_6robots": {
+  "title": "Comm. 0.2 m \u00b7 random start \u00b7 6 robots",
+  "releases": [
+   {
+    "detected": 4.9830000000000005,
+    "t": 9.372,
+    "final": 0.00202,
+    "sensed": 0.9129
+   },
+   {
+    "detected": 14.189999999999998,
+    "t": 21.318,
+    "final": 0.00995,
+    "sensed": 0.8895
+   },
+   {
+    "detected": 15.212999999999994,
+    "t": 35.178,
+    "final": 0.00711,
+    "sensed": 0.9695
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm02_random_8robots": {
+  "title": "Comm. 0.2 m \u00b7 random start \u00b7 8 robots",
+  "releases": [
+   {
+    "detected": 2.9370000000000003,
+    "t": 24.354,
+    "final": 0.00309,
+    "sensed": 0.9855
+   },
+   {
+    "detected": 2.9370000000000047,
+    "t": null,
+    "final": 0.01924,
+    "sensed": 0.9328
+   },
+   {
+    "detected": 4.983000000000004,
+    "t": 13.431,
+    "final": 0.00308,
+    "sensed": 0.9387
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm02_random_10robots": {
+  "title": "Comm. 0.2 m \u00b7 random start \u00b7 10 robots",
+  "releases": [
+   {
+    "detected": 2.9370000000000003,
+    "t": 19.008,
+    "final": 0.00349,
+    "sensed": 1.0
+   },
+   {
+    "detected": 11.12100000000001,
+    "t": 14.52,
+    "final": 0.00174,
+    "sensed": 0.9938
+   },
+   {
+    "detected": 17.259000000000015,
+    "t": 29.832,
+    "final": 0.00828,
+    "sensed": 0.9594
+   }
+  ],
+  "min_distance": 0.1608
+ },
+ "comm02_corner_4robots": {
+  "title": "Comm. 0.2 m \u00b7 corner start \u00b7 4 robots",
+  "releases": [
+   {
+    "detected": 4.521,
+    "t": null,
+    "final": null,
+    "sensed": 0.8801
+   },
+   {
+    "detected": 17.259,
+    "t": null,
+    "final": 0.0659,
+    "sensed": 0.8375
+   },
+   {
+    "detected": 27.918000000000006,
+    "t": 44.451,
+    "final": 0.01666,
+    "sensed": 0.8555
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm02_corner_6robots": {
+  "title": "Comm. 0.2 m \u00b7 corner start \u00b7 6 robots",
+  "releases": [
+   {
+    "detected": 20.130000000000003,
+    "t": 20.394,
+    "final": 0.0015,
+    "sensed": 0.9273
+   },
+   {
+    "detected": 9.99900000000001,
+    "t": 19.998,
+    "final": 0.00203,
+    "sensed": 0.8332
+   },
+   {
+    "detected": 8.051999999999992,
+    "t": 29.568,
+    "final": 0.00439,
+    "sensed": 0.784
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm02_corner_8robots": {
+  "title": "Comm. 0.2 m \u00b7 corner start \u00b7 8 robots",
+  "releases": [
+   {
+    "detected": 49.797000000000004,
+    "t": 49.797,
+    "final": 0.00768,
+    "sensed": 0.8488
+   },
+   {
+    "detected": 2.9370000000000047,
+    "t": 52.635,
+    "final": 0.0096,
+    "sensed": 0.9262
+   },
+   {
+    "detected": 2.937000000000012,
+    "t": 21.054,
+    "final": 0.00633,
+    "sensed": 0.9242
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "comm02_corner_10robots": {
+  "title": "Comm. 0.2 m \u00b7 corner start \u00b7 10 robots",
+  "releases": [
+   {
+    "detected": 24.024,
+    "t": 24.024,
+    "final": 0.00097,
+    "sensed": 0.9676
+   },
+   {
+    "detected": 4.983000000000004,
+    "t": null,
+    "final": 0.5402,
+    "sensed": 0.9793
+   },
+   {
+    "detected": 6.006,
+    "t": 57.981,
+    "final": 0.00921,
+    "sensed": 0.9512
+   }
+  ],
+  "min_distance": 0.17
+ },
+ "ablation_lloyd_only_comm04_random_10robots": {
+  "title": "Lloyd only, no frontier pull \u00b7 Comm. 0.4 m \u00b7 random start \u00b7 10 robots",
+  "releases": [
+   {
+    "detected": 2.9370000000000003,
+    "t": null,
+    "final": 0.83172,
+    "sensed": 0.5441
+   },
+   {
+    "detected": null,
+    "t": null,
+    "final": null,
+    "sensed": 0.4332
+   },
+   {
+    "detected": 1.551000000000002,
+    "t": 15.279,
+    "final": 0.00211,
+    "sensed": 0.3543
+   }
+  ],
+  "min_distance": 0.2543
+ }
+}
